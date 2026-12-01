@@ -1,0 +1,15 @@
+<p>add-exercice works!</p>
+<form (ngSubmit)="addExercice()" [formGroup]="exerciseGroup">
+  <label>Intitulé du devoir :
+    <input formControlName="title">
+  </label>
+  <label>
+    Date limite de rendu :
+    <input type="date" formControlName="dueDate">
+  </label>
+  <label>
+    Rendu
+    <input type="checkbox" formControlName="submitted">
+  </label>
+  <button type="submit" [disabled]="exerciseGroup.invalid">Ajouter l'exercice</button>
+</form>

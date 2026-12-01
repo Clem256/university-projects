@@ -1,0 +1,147 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    width: 100%;
+    display: flex;
+    background-color: #faebd7;
+    align-items: center;
+    justify-content: space-around; /* Ajout pour espacer les éléments de manière égale */
+    padding: 10px 0;
+    border: black solid 1px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#logo {
+    width: auto;
+    height: 50px;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centre le contenu horizontalement */
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    border-left: black solid 1px;
+}
+
+.head:first-of-type {
+    border-left: none;
+    margin-left: 10px; /* Espacement à gauche du premier élément .head */
+    flex: 0; /* Fixe la largeur minimale pour le logo */
+}
+
+.head + .head {
+    flex: 1; /* Divise l'espace restant entre les autres éléments .head */
+}
+
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+    flex: 1; 
+}
+
+h2, h3 {
+    color: #333;
+}
+
+.pool, .card-form {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.pool h2, .card-form h2 {
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="checkbox"],
+input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin-left: 10px;
+}
+
+input[type="submit"] {
+    background-color: #ccc;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+input[type="submit"]:hover {
+    background-color: #cfa114;
+}
+
+footer {
+    width: 100%;
+    background-color: #faebd7;
+    color: black;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.footer-links a {
+    color: black;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-copy {
+    margin-top: 10px;
+    font-size: 0.9em;
+}

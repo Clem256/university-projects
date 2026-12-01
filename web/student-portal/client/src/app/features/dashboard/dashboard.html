@@ -1,0 +1,19 @@
+<app-welcome-section /> 
+<section id="summary-section" class="grid lg:grid-cols-4 md:grid-cols-2 gap-6 mb-8">
+
+    @for (info of infos(); track $index) {
+        <app-dashboard-info-card
+            [title]="info.title"
+            [value]="info.value"
+            [icon]="info.icon"
+            [color]="info.color"
+            [redirectLink]="info.redirectLink"
+        />
+    }
+
+</section>
+
+<section class="grid grid-cols-2 gap-6">
+    <app-competencies-card semester="S1" />  
+    <app-dashboard-alert-card />
+</section>

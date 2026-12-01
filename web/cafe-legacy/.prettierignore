@@ -1,0 +1,4 @@
+gl-secret-detection-report.json
+gl-sast-sonar-report.json
+coverage/
+node_modules/

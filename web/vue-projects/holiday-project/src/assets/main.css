@@ -1,0 +1,50 @@
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    margin-top: 150px;
+    background: #eee;
+}
+
+header {
+    position: fixed;
+    color: white;
+    text-decoration: none;
+    top: 0;
+    display: flex;
+    gap: 70px;
+    flex-direction: row;
+    align-items: center;
+    background-color: black;
+    width: 100%;
+    padding: 30px;
+}
+
+.container {
+    padding-left: 100px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.router-link-active:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+#app {
+    font-family: Avenir, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #2c3e50;
+}

@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+  namespace: project-app
+spec:
+  selector:
+    app: web-server
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: web
+spec:
+  serviceName: "backend-service"
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-server
+  template:
+    metadata:
+      labels:
+        app: web-server
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '8000'
+    spec:
+      containers:
+        - name: backend-container
+          image: backend-app:latest
+          ports:
+            - containerPort: 8000
+              name: web
+          livenessProbe:
+            httpGet:
+              port: 8000
+              path: /
+            initialDelaySeconds: 10
+          readinessProbe:
+            httpGet:
+              port: 8000
+              path: /
+            initialDelaySeconds: 10
+          volumeMounts:
+            - name: www
+              mountPath: /data
+          env:
+            - name: DATABASE_URL
+              value: sqlite:////data/items.db
+  volumeClaimTemplates:
+    - metadata:
+        name: www
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: 1Gi

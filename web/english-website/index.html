@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site anglais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img id="logo" src="logo_Wild.png" alt="Logo">
+        <a href="Donation.html" class="head">Volunteer with us</a>
+        <div class="head">Download</div>
+        <div class="head">Social Media
+            <ul class="dropdown">
+                <li><a href="https://www.facebook.com/profile.php?id=61561116990292">Facebook</a></li>
+                <li><a href="https://x.com/WildAct4">X</a></li>
+            </ul>
+        </div>
+        <div class="head">Menu</div>
+    </header>
+    <main>
+        <div>
+            <div class="Intro">
+                <h3>Text intro</h3>
+            </div>
+            <div class="Video">
+                <div id="video-container">
+                    <video id="video" controls>
+                        <source src="Act4Wild.mp4" type="video/mp4" id="vid1">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        var video = document.getElementById("video");
+                        var pauseButton = document.getElementById("pause-button");
+
+                        pauseButton.addEventListener("click", function () {
+                            if (video.paused) {
+                                video.play();
+                                pauseButton.innerHTML = "Pause";
+                            } else {
+                                video.pause();
+                                pauseButton.innerHTML = "Play";
+                            }
+                        });
+                    });
+                </script>
+            </div>
+            <div class="Stats">
+                <h3>Stats</h3>
+                <div class="stats-images">
+                    <img id="stats1" src="animal-rescue-and-rehabilitation-organizations-nationwide-3.png" alt="stats1">
+                    <img id="stats2" src="National20Lifesaving20Gap.png" alt="stats2">
+                </div>
+            </div>
+            <div class="FAQ">
+                <h3>FAQ</h3>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-links">
+            <a href="#cookies">Cookies</a>
+            <a href="#legal">Legal notice</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+            <a href="#Donation.html">Join us</a>
+            <a href="#newsletter">Newsletter</a>
+        </div>
+        <div class="footer-copy">
+            Act4Wild - Copyright 2024
+        </div>
+    </footer>
+</body>
+</html>

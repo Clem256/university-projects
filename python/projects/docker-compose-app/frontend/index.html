@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr" class="h-full bg-gray-900">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ciné-Base</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .movie-card {
+        transition:
+          transform 0.2s ease-in-out,
+          box-shadow 0.2s ease-in-out;
+      }
+      .movie-card:hover {
+        transform: translateY(-5px);
+        box-shadow:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="h-full text-white">
+    <div class="container mx-auto p-4 md:p-8">
+      <!-- En-tête -->
+      <header class="text-center mb-8 md:mb-12">
+        <h1
+          class="text-4xl md:text-5xl font-bold tracking-tight text-white sm:text-6xl"
+        >
+          Ciné-Base
+        </h1>
+        <p class="mt-4 text-lg text-gray-400">
+          Votre catalogue de films personnel.
+        </p>
+      </header>
+
+      <main class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Colonne de la liste des films -->
+        <div class="md:col-span-1">
+          <h2
+            class="text-2xl font-semibold mb-4 border-b-2 border-indigo-500 pb-2"
+          >
+            Films
+          </h2>
+          <ul id="movie-list" class="space-y-3">
+            <!-- Les films seront injectés ici par JavaScript -->
+            <li class="text-gray-400">Chargement...</li>
+          </ul>
+        </div>
+
+        <!-- Colonne des détails du film -->
+        <div class="md:col-span-2">
+          <div
+            id="movie-details-container"
+            class="bg-gray-800 p-6 rounded-lg shadow-lg sticky top-8"
+          >
+            <!-- Les détails du film sélectionné apparaîtront ici -->
+            <div id="placeholder" class="text-center text-gray-500">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="mx-auto h-12 w-12"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"
+                />
+              </svg>
+              <p class="mt-2">
+                Sélectionnez un film dans la liste pour voir ses détails.
+              </p>
+            </div>
+            <div id="details-content" class="hidden">
+              <h2 id="movie-title" class="text-3xl font-bold text-white"></h2>
+              <p
+                id="movie-director-year"
+                class="text-md text-gray-400 mt-1 mb-4"
+              ></p>
+              <div class="flex items-center mb-4">
+                <span
+                  class="text-yellow-400 text-lg font-bold"
+                  id="movie-rating"
+                ></span>
+                <svg
+                  class="w-5 h-5 text-yellow-400 ml-1"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  ></path>
+                </svg>
+              </div>
+              <p
+                id="movie-description"
+                class="text-gray-300 leading-relaxed"
+              ></p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const movieListElement = document.getElementById("movie-list");
+        const placeholderElement = document.getElementById("placeholder");
+        const detailsContentElement =
+          document.getElementById("details-content");
+
+        // L'URL de l'API. En local, ce sera le port du service backend de Docker Compose.
+        const API_URL = "http://localhost:8000";
+
+        // --- Fonctions d'affichage ---
+
+        function displayMovies(movies) {
+          movieListElement.innerHTML = ""; // Vide la liste
+          if (!movies || movies.length === 0) {
+            movieListElement.innerHTML =
+              '<li class="text-gray-500">Aucun film trouvé.</li>';
+            return;
+          }
+          movies.forEach((movie) => {
+            const li = document.createElement("li");
+            li.innerHTML = `
+                        <div class="movie-card block bg-gray-800 hover:bg-indigo-500 p-4 rounded-lg cursor-pointer">
+                            <h3 class="font-semibold text-lg">${movie.title}</h3>
+                            <p class="text-sm text-gray-400">${movie.director} (${movie.year})</p>
+                        </div>
+                    `;
+            li.dataset.movieId = movie.id;
+            movieListElement.appendChild(li);
+          });
+        }
+
+        function displayMovieDetails(movie) {
+          placeholderElement.classList.add("hidden");
+          detailsContentElement.classList.remove("hidden");
+
+          document.getElementById("movie-title").textContent = movie.title;
+          document.getElementById("movie-director-year").textContent =
+            `Par ${movie.director} - ${movie.year}`;
+          document.getElementById("movie-rating").textContent =
+            movie.rating.toFixed(1);
+          document.getElementById("movie-description").textContent =
+            movie.description;
+        }
+
+        function displayError(element, message) {
+          element.innerHTML = `<li class="text-red-400 p-4 bg-red-900/20 rounded-lg">${message}</li>`;
+        }
+
+        // --- Appels API ---
+
+        async function fetchMovies() {
+          try {
+            const response = await fetch(`${API_URL}/movies`);
+            if (!response.ok) {
+              throw new Error(`Erreur HTTP: ${response.status}`);
+            }
+            const movies = await response.json();
+            displayMovies(movies);
+          } catch (error) {
+            console.error("Impossible de charger les films:", error);
+            displayError(
+              movieListElement,
+              "Impossible de se connecter à l'API. Assurez-vous que le backend est bien lancé.",
+            );
+          }
+        }
+
+        async function fetchMovieDetails(movieId) {
+          try {
+            const response = await fetch(`${API_URL}/movies/${movieId}`);
+            if (!response.ok) {
+              throw new Error(`Erreur HTTP: ${response.status}`);
+            }
+            const movie = await response.json();
+            displayMovieDetails(movie);
+          } catch (error) {
+            console.error(
+              `Impossible de charger les détails du film ${movieId}:`,
+              error,
+            );
+          }
+        }
+
+        // --- Écouteurs d'événements ---
+
+        movieListElement.addEventListener("click", (event) => {
+          const movieItem = event.target.closest("li");
+          if (movieItem && movieItem.dataset.movieId) {
+            // Retire la classe 'active' de tous les éléments
+            movieListElement
+              .querySelectorAll(".bg-indigo-600")
+              .forEach((el) => {
+                el.classList.remove("bg-indigo-600");
+                el.classList.add("bg-gray-800");
+              });
+            // Ajoute la classe 'active' à l'élément cliqué
+            const card = movieItem.querySelector(".movie-card");
+            if (card) {
+              card.classList.remove("bg-gray-800");
+              card.classList.add("bg-indigo-600");
+            }
+            fetchMovieDetails(movieItem.dataset.movieId);
+          }
+        });
+
+        // --- Initialisation ---
+        fetchMovies();
+      });
+    </script>
+  </body>
+</html>

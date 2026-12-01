@@ -1,0 +1,45 @@
+@if (question()?.type == 'SingleChoice'){
+  @for (stat of options(); track stat.label) {
+    <div class="survey-option-container">
+      <button
+        class="survey-option-btn"
+        [class.survey-option-btn--selected]="stat.id == selectedOptionId()"
+        [class.survey-option-btn--unselected]="stat.id != selectedOptionId()"
+        [disabled]="readonly()"
+        [class.cursor-pointer]="!readonly()"
+        (click)="selectOption(stat)"
+      >
+        {{ stat.label }}
+      </button>
+    </div>
+  }
+}
+@else if ((question()?.type == 'MultiChoices')) {
+  @for (stat of options(); track stat.label) {
+    <div class="survey-option-container">
+      <button
+        class="survey-option-btn"
+        [class.survey-option-btn--selected]="selectedOptionIds().includes(stat.id!)"
+        [class.survey-option-btn--unselected]="!selectedOptionIds().includes(stat.id!)"
+        [disabled]="readonly()"
+        [class.cursor-pointer]="!readonly()"
+        (click)="selectOption(stat)"
+      >
+        {{ stat.label }}
+      </button>
+    </div>
+  }
+}
+@else {
+  <div class="survey-free-text-container">
+    <input 
+      type="text" 
+      placeholder="Votre réponse" 
+      class="survey-free-text-input"
+      [disabled]="readonly()" 
+      [value]="freeText()" 
+      (input)="onFreeTextChange($any($event.target).value)"
+      [class.text-center]="readonly()"
+    >
+  </div>
+}

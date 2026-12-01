@@ -1,0 +1,13 @@
+<main class="main">
+  <div class="base">
+    @if (title()) {
+      <h1>Hello, {{ title() }}</h1>
+    } @else {
+      <h1>Hello, Angular!</h1>
+    }
+    <p>Congratulations! Your app is running.</p>
+  </div>
+
+  <iut-alert [alert]="tabMessages()"></iut-alert>
+</main>
+<router-outlet/>

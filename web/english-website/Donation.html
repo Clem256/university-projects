@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation</title>
+    <link rel="stylesheet" href="Donation.css">
+</head>
+<body>
+    <header>
+        <a href="index.html">
+            <img id="logo" src="logo_Wild.png" alt="Logo">
+        </a>
+        <div class="head">Volunteer with us</div>
+        <div class="head">Download</div>
+        <div class="head">Social Media</div>
+        <div class="head">Menu</div>
+    </header>
+    <main>
+        <div class="pool">
+            <h2>Personal Information</h2>
+            <form action="/submit_info" method="POST">
+                <div class="form-group">
+                    <label for="First_name">First Name</label>
+                    <input type="text" id="First_name" name="First_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="Last_Name">Last Name</label>
+                    <input type="text" id="Last_Name" name="Last_Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="Place">Place</label>
+                    <input type="text" id="Place" name="Place" required>
+                </div>
+                <div class="form-group">
+                    <label for="EMAIL">Email</label>
+                    <input type="email" id="EMAIL" name="EMAIL" required>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Submit">
+                </div>
+            </form>
+        </div>
+        <div class="card-form">
+            <h2>Card data</h2>
+            <form action="/submit_card_info" method="POST">
+                <div class="form-group">
+                    <label for="cardholder-name">Cardholder name</label>
+                    <input type="text" id="cardholder-name" name="cardholder_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-number">Credit card number</label>
+                    <input type="text" id="card-number" name="card_number" pattern="\d{16}" required>
+                </div>
+                <div class="form-group">
+                    <label for="expiry-date">Expiry date</label>
+                    <input type="text" id="expiry-date" name="expiry_date" placeholder="MM/YY" pattern="\d{2}/\d{2}" required>
+                </div>
+                <div class="form-group">
+                    <label for="cvc">Security code</label>
+                    <input type="text" id="cvc" name="cvc" pattern="\d{3}" required>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Submit">
+                </div>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-links">
+            <a href="#cookies">Cookies</a>
+            <a href="#legal">Legal notice</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+            <a href="#join-us">Join us</a>
+            <a href="#newsletter">Newsletter</a>
+        </div>
+        <div class="footer-copy">
+            Act4Wild - Copyright 2024
+        </div>
+    </footer>
+</body>
+</html>

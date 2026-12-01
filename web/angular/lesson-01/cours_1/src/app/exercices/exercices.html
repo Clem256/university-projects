@@ -1,0 +1,16 @@
+<h2>Vos exercices</h2>
+
+  @for (exercice of selectedExercises(); track $index) {
+    @if (exercice.submited) {
+      <li> exercice {{ exercice.id }} : {{ exercice.title }} | à rendre le {{exercice.dueDate | date : 'EEEE d MMMM y' : '' : 'fr-FR' }} | rendu</li>
+      <button (click)="deleteExercice(exercice.id)">Supprimer l'exercice</button>
+    } @else {
+      <li> exercice {{ exercice.id }} : {{ exercice.title }} | à rendre le {{exercice.dueDate | date : 'EEEE d MMMM y' : '' : 'fr-FR'}} | non rendu </li>
+      <button (click)="deleteExercice(exercice.id)">Supprimer l'exercice</button>
+    }
+  } @empty {
+    <p>Vous n'avez pas encore d'exercice.</p>
+  }
+
+<button routerLink="addExercise">Ajouter un exercice</button>
+<iut-search-component (search)="filterValue($event)"></iut-search-component>

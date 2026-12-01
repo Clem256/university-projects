@@ -1,0 +1,9 @@
+
+@for (item of alert(); track item.content) {
+  <div>
+    <p [class]="item.category">{{ item.content | reversePipe }}</p>
+    <button aria-label="Close" class="inputCross" (click)="removeAlert(item)">&times;</button>
+  </div>
+} @empty {
+  <p>R.I.E.N</p>
+}

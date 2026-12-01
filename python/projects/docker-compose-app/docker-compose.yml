@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: backend
+      dockerfile: backend/Dockerfile
+    ports:
+     - "8000:8000"
+    volumes:
+     - ./backend/movies.db
+  frontend:
+    build:
+      context: frontend
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "9999:80"
+    depends_on:
+      - backend
+
+

@@ -1,0 +1,122 @@
+variables:
+  DOCKER_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+  DOCKER_IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
+  DOCKER_TLS_CERTDIR: ''
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_DRIVER: overlay2
+
+image: node:24
+
+include:
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+stages:
+  - build
+  - docker
+  - security
+  - test
+  - analyze
+
+# --- STAGE BUILD ---
+build-node-job:
+  stage: build
+  script:
+    - npm install
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+
+# --- STAGE DOCKER ---
+docker-build:
+  stage: docker
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: ['']
+  dependencies:
+    - build-node-job
+  script:
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"auth\":\"$(echo -n ${CI_REGISTRY_USER}:${CI_REGISTRY_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
+      --destination "${DOCKER_IMAGE}"
+      --destination "${DOCKER_IMAGE_LATEST}"
+      --build-arg HTTP_PROXY="http://proxy.example.com:3128"
+      --build-arg HTTPS_PROXY="http://proxy.example.com:3128"
+
+# --- STAGE SECURITY ---
+secret_detection:
+  stage: security
+  extends: .secret-analyzer
+
+npm-audit:
+  stage: security
+  script:
+    - npm i --package-lock-only
+    - npm audit --audit-level=high
+  allow_failure: true
+
+# --- STAGE TEST ---
+lint-job:
+  stage: test
+  script:
+    - npm run lint
+
+prettier-job:
+  stage: test
+  script:
+    - npm run format:check
+
+unit-test-job:
+  stage: test
+  script:
+    - npm test -- --coverage
+  artifacts:
+    paths:
+      - coverage/
+    expire_in: 1 hour
+
+# --- STAGE ANALYZE (SONARQUBE) ---
+sonarqube-check:
+  stage: analyze
+  image:
+    name: sonarsource/sonar-scanner-cli:5.0
+    entrypoint: ['']
+  variables:
+    SONAR_USER_HOME: '${CI_PROJECT_DIR}/.sonar'
+    GIT_DEPTH: '0'
+  cache:
+    key: '${CI_JOB_NAME}'
+    paths:
+      - .sonar/cache
+  script:
+    - sonar-scanner
+      -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+      -Dsonar.qualitygate.wait=true
+  allow_failure: true
+  dependencies:
+    - unit-test-job
+  only:
+    - merge_requests
+    - master
+    - main
+    - develop
+
+sonarqube-vulnerability-report:
+  stage: analyze
+  script:
+    - 'curl -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/gitlab_sast_export?projectKey=p0000000_cafe-legacy_AZ2vZnt0pItf3KCWeHdp&branch=${CI_COMMIT_BRANCH}&pullRequest=${CI_MERGE_REQUEST_IID}" -o gl-sast-sonar-report.json'
+  allow_failure: true
+  only:
+    - merge_requests
+    - master
+    - main
+    - develop
+  artifacts:
+    expire_in: 1 day
+    reports:
+      sast: gl-sast-sonar-report.json
+  dependencies:
+    - sonarqube-check
